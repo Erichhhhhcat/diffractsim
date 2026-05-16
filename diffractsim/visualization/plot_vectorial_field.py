@@ -95,8 +95,8 @@ def plot_polarization_map(field, subsample=16, show=False, figsize=(8, 8)):
     tuple
         (figure, axes) containing the matplotlib figure and axes
     """
-    from .util.backend_functions import backend as bd
-    from .util.backend_functions import backend_name
+    from ..util.backend_functions import backend as bd
+    from ..util.backend_functions import backend_name
 
     # Get field components
     if backend_name == 'cupy':
@@ -173,8 +173,8 @@ def plot_field_components(field, figsize=(14, 4), show=False, **kwargs):
     tuple
         (figure, axes) containing the matplotlib figure and axes
     """
-    from .util.backend_functions import backend as bd
-    from .util.backend_functions import backend_name
+    from ..util.backend_functions import backend as bd
+    from ..util.backend_functions import backend_name
 
     # Get intensity of each component
     I_x = bd.real(bd.conj(field.Ex) * field.Ex)
