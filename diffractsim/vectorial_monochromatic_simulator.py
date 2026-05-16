@@ -352,7 +352,7 @@ class VectorialMonochromaticField:
         if jones_vector is None:
             self.jones_vector = JonesVector.horizontal()
         else:
-            self.jones_vector = jones_vector
+            self.jones_vector = jones_vector.normalized
 
         # Create field components based on Jones vector
         # The field is stored as a dictionary with Ex and Ey components
@@ -375,12 +375,14 @@ class VectorialMonochromaticField:
         I = self.get_intensity()
 
         # Update Jones vector
-        self.jones_vector = jones_vector
+        self.jones_vector = jones_vector.normalized
 
         # Update field components
         amplitude = bd.sqrt(I)
-        self.Ex = self.Ex / bd.abs(self.Ex + 1e-20) * jones_vector.Ex * amplitude
-        self.Ey = self.Ey / bd.abs(self.Ey + 1e-20) * jones_vector.Ey * amplitude
+        phase_source = bd.where(bd.abs(self.Ex) > 1e-20, self.Ex, self.Ey)
+        phase = phase_source / (bd.abs(phase_source) + 1e-20)
+        self.Ex = phase * self.jones_vector.Ex * amplitude
+        self.Ey = phase * self.jones_vector.Ey * amplitude
 
     def add(self, optical_element):
         """Add a diffractive optical element to the field
@@ -673,7 +675,11 @@ class VectorialMonochromaticField:
     from .visualization.plot_colors import plot_colors as plot_colors_v
     from .visualization.plot_intensity import plot_intensity as plot_intensity_v
     from .visualization.plot_vectorial_field import plot_stokes_parameters as plot_stokes_parameters_v
+    from .visualization.plot_vectorial_field import plot_polarization_map as plot_polarization_map_v
+    from .visualization.plot_vectorial_field import plot_field_components as plot_field_components_v
 
     plot_colors = plot_colors_v
     plot_intensity = plot_intensity_v
     plot_stokes_parameters = plot_stokes_parameters_v
+    plot_polarization_map = plot_polarization_map_v
+    plot_field_components = plot_field_components_v
